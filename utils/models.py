@@ -7,10 +7,12 @@ on chat completions. Sending `reasoning_effort="none"` makes it behave like a
 plain chat model again.
 
 The catch is that "none" isn't universal. Probed against the live API on
-2026-10-03:
+2026-10-03, and the newer models on 2026-11-26:
 
-  accepts "none"   gpt-5.4-mini, gpt-5.5, gpt-5.6-luna, gpt-6-sol, gpt-6-luna
-  rejects "none"   gpt-5-nano (it predates "none"), gpt-6-astra, gpt-6.1-sol
+  accepts "none"   gpt-5.4-mini, gpt-5.5, gpt-5.6-luna, gpt-6-sol, gpt-6-luna,
+                   gpt-6.1-terra
+  rejects "none"   gpt-5-nano (it predates "none"), gpt-6-astra, gpt-6.1-sol,
+                   gpt-6.2-sol, gpt-6.2-astra
   no such param    gpt-4o, gpt-4o-mini (400: "Unrecognized request argument")
 
 So a script that lets you pick the model with `--model` or `OPENAI_MODEL` can't
@@ -18,7 +20,7 @@ just hard-code it. These helpers return the right keyword arguments for the mode
 you picked, or nothing at all.
 """
 
-_ACCEPTS_NONE = ("gpt-6-luna", "gpt-6-sol")
+_ACCEPTS_NONE = ("gpt-6-luna", "gpt-6-sol", "gpt-6.1-terra")
 
 
 def accepts_none(model: str) -> bool:
@@ -37,5 +39,5 @@ def responses_reasoning_off(model: str) -> dict:
 
 
 if __name__ == "__main__":
-    for m in ["gpt-6-luna", "gpt-5.4-nano", "gpt-5-nano", "gpt-6-astra", "gpt-4o-mini"]:
+    for m in ["gpt-6-luna", "gpt-5.4-nano", "gpt-6.2-sol", "gpt-6-astra", "gpt-4o-mini"]:
         print(f"{m:14} -> {reasoning_off(m)}")
