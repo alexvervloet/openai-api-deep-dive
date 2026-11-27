@@ -27,18 +27,22 @@ class ModelPrice:
 
 
 # A small, representative slice of the catalog. Add more as you explore.
-# Verified against the pricing page on 2026-10-03. (input $/1M, output $/1M)
+# Verified against the pricing page on 2026-11-26. (input $/1M, output $/1M)
 #
 # Read the shape of this table, not just the numbers. Each generation has a
 # flagship, a mid tier, and a cheap tier, and the spread between them is roughly
 # 25x. Picking the right tier for a task saves far more than any prompt tweak.
 PRICING: dict[str, ModelPrice] = {
+    # GPT-6.2, released 2026-11-17. Neither takes reasoning_effort="none".
+    "gpt-6.2-astra":   ModelPrice(input_per_1m=8.00, output_per_1m=40.00),
+    "gpt-6.2-sol":     ModelPrice(input_per_1m=2.00, output_per_1m=10.00),
     # Current generation. gpt-6-luna is this repo's default.
     "gpt-6-astra":     ModelPrice(input_per_1m=10.00, output_per_1m=50.00),
+    "gpt-6.1-terra":   ModelPrice(input_per_1m=1.00, output_per_1m=5.00),
     "gpt-6.1-sol":     ModelPrice(input_per_1m=2.00, output_per_1m=10.00),
     "gpt-6-sol":       ModelPrice(input_per_1m=2.00, output_per_1m=10.00),
     "gpt-6-luna":      ModelPrice(input_per_1m=0.10, output_per_1m=0.50),
-    # Sol's $4/$20 is promotional through at least 2026-11-21; it was $5/$30.
+    # Sol's $4/$20 is promotional through 2026-11-30; it was $5/$30.
     "gpt-5.6-sol":     ModelPrice(input_per_1m=4.00, output_per_1m=20.00),
     "gpt-5.6-terra":   ModelPrice(input_per_1m=2.00, output_per_1m=12.00),
     "gpt-5.6-luna":    ModelPrice(input_per_1m=0.20, output_per_1m=1.20),
@@ -49,9 +53,10 @@ PRICING: dict[str, ModelPrice] = {
     "gpt-5.4-mini":    ModelPrice(input_per_1m=0.75, output_per_1m=4.50),
     "gpt-5.4-nano":    ModelPrice(input_per_1m=0.20, output_per_1m=1.25),
     # The original GPT-5 small tiers: their only snapshots shut down 2026-12-11.
+    # OpenAI names gpt-6.1-terra (for mini) and gpt-6-luna (for nano) as replacements.
     "gpt-5-mini":      ModelPrice(input_per_1m=0.25, output_per_1m=2.00),
     "gpt-5-nano":      ModelPrice(input_per_1m=0.05, output_per_1m=0.40),
-    # Previous generation, still served. Useful for the cost comparison above.
+    # Previous generation. Its snapshots shut down 2027-01-14; gpt-6-luna replaces both.
     "gpt-4o":          ModelPrice(input_per_1m=2.50, output_per_1m=10.00),
     "gpt-4o-mini":     ModelPrice(input_per_1m=0.15, output_per_1m=0.60),
 }
